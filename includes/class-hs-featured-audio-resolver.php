@@ -51,7 +51,7 @@ class HS_Featured_Audio_Resolver {
 			return self::resolve_spotify( $url );
 		}
 
-		if ( false !== strpos( $host, 'bandcamp.com' ) || self::is_bandcamp_custom_domain( $url ) ) {
+		if ( self::is_allowed_bandcamp_host( $host ) ) {
 			return self::resolve_bandcamp( $url );
 		}
 
@@ -62,16 +62,21 @@ class HS_Featured_Audio_Resolver {
 	}
 
 	/**
-	 * Heuristic: many artists use custom domains that still serve Bandcamp pages.
-	 * We only attempt Bandcamp resolution if the page later confirms it.
+	 * Bandcamp custom domains are intentionally not supported here.
 	 *
-	 * @param string $url URL.
+	 * Fetching arbitrary user-provided hosts to inspect their HTML introduces a
+	 * server-side request forgery risk. We therefore only allow known Bandcamp
+	 * hosts before attempting the remote fetch required for embed resolution.
+	 *
+	 * @param string $host Hostname.
 	 * @return bool
 	 */
-	private static function is_bandcamp_custom_domain( $url ) {
-		// Conservative: only treat as possible Bandcamp if path looks like /track/ or /album/.
-		$path = wp_parse_url( $url, PHP_URL_PATH );
-		return $path && ( preg_match( '#/(track|album)/#', $path ) );
+	private static function is_allowed_bandcamp_host( $host ) {
+		if ( 'bandcamp.com' === $host ) {
+			return true;
+		}
+
+		return (bool) preg_match( '/(^|\.)bandcamp\.com$/i', $host );
 	}
 
 	/**
@@ -126,6 +131,14 @@ class HS_Featured_Audio_Resolver {
 	 * @return array|WP_Error
 	 */
 	private static function resolve_bandcamp( $url ) {
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		if ( ! self::is_allowed_bandcamp_host( $host ) ) {
+			return new WP_Error(
+				'bandcamp_unsupported_host',
+				__( 'Only Bandcamp URLs are supported for embed resolution.', 'hs-featured-audio' )
+			);
+		}
+
 		$response = wp_remote_get(
 			$url,
 			array(
