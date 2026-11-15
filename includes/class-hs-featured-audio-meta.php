@@ -75,7 +75,7 @@ class HS_Featured_Audio_Meta {
 
 		if ( 'hs_featured_audio_data' === $meta_key ) {
 			$empty_object = empty( $meta_value )
-				|| ( is_array( $meta_value ) && empty( $meta_value['embed_src'] ) );
+				|| ( is_array( $meta_value ) && empty( $meta_value['source'] ) && empty( $meta_value['type'] ) && empty( $meta_value['id'] ) );
 			if ( $empty_object ) {
 				delete_post_meta( $object_id, 'hs_featured_audio_data' );
 				return true; // Short-circuit: do not store an empty object.
@@ -214,7 +214,9 @@ class HS_Featured_Audio_Meta {
 			is_array( $existing )
 			&& ! empty( $existing['original'] )
 			&& $existing['original'] === $url
-			&& ! empty( $existing['embed_src'] )
+			&& ! empty( $existing['source'] )
+			&& ! empty( $existing['type'] )
+			&& ! empty( $existing['id'] )
 		) {
 			return;
 		}
@@ -227,6 +229,7 @@ class HS_Featured_Audio_Meta {
 			return;
 		}
 
+		unset( $resolved['embed_src'] );
 		update_post_meta( $post_id, 'hs_featured_audio_data', $resolved );
 	}
 }

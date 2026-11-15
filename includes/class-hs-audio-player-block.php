@@ -77,7 +77,10 @@ class HS_Audio_Player_Block {
 		$data = get_post_meta( $post_id, 'hs_featured_audio_data', true );
 
 		// Treat missing / empty object as "no resolved data".
-		$has_resolved = is_array( $data ) && ! empty( $data['embed_src'] );
+		$has_resolved = is_array( $data )
+			&& ! empty( $data['source'] )
+			&& ! empty( $data['type'] )
+			&& ! empty( $data['id'] );
 
 		// Fallback: URL exists but data was never resolved (or resolution failed).
 		if ( ! $has_resolved ) {
@@ -91,7 +94,8 @@ class HS_Audio_Player_Block {
 				return '';
 			}
 			$data = $resolved;
-			// Opportunistically cache it.
+			// Opportunistically cache the resolved metadata without the embed src.
+			unset( $data['embed_src'] );
 			update_post_meta( $post_id, 'hs_featured_audio_data', $data );
 		}
 

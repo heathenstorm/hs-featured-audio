@@ -21,6 +21,9 @@ define( 'HS_FEATURED_AUDIO_URL', plugin_dir_url( __FILE__ ) );
 /**
  * Bootstrap.
  */
+require_once HS_FEATURED_AUDIO_PATH . 'includes/providers/class-hs-featured-audio-provider.php';
+require_once HS_FEATURED_AUDIO_PATH . 'includes/providers/spotify/class-hs-featured-audio-provider-spotify.php';
+require_once HS_FEATURED_AUDIO_PATH . 'includes/providers/bandcamp/class-hs-featured-audio-provider-bandcamp.php';
 require_once HS_FEATURED_AUDIO_PATH . 'includes/class-hs-featured-audio.php';
 require_once HS_FEATURED_AUDIO_PATH . 'includes/class-hs-featured-audio-resolver.php';
 require_once HS_FEATURED_AUDIO_PATH . 'includes/class-hs-featured-audio-meta.php';

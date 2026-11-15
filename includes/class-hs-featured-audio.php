@@ -89,7 +89,7 @@ final class HS_Featured_Audio {
 				)
 			);
 
-			// Cached resolution data (source, type, ids, embed_src, etc.).
+			// Cached resolution data (source, type, ids, etc.).
 			register_post_meta(
 				$post_type,
 				'hs_featured_audio_data',
@@ -101,12 +101,11 @@ final class HS_Featured_Audio {
 						'schema' => array(
 							'type'                 => 'object',
 							'properties'           => array(
-								'source'    => array( 'type' => 'string' ),
-								'type'      => array( 'type' => 'string' ),
-								'id'        => array( 'type' => 'string' ),
-								'album_id'  => array( 'type' => 'string' ),
-								'embed_src' => array( 'type' => 'string' ),
-								'original'  => array( 'type' => 'string' ),
+								'source'   => array( 'type' => 'string' ),
+								'type'     => array( 'type' => 'string' ),
+								'id'       => array( 'type' => 'string' ),
+								'album_id' => array( 'type' => 'string' ),
+								'original' => array( 'type' => 'string' ),
 							),
 							'additionalProperties' => true,
 						),

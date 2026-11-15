@@ -39,13 +39,13 @@
 		const [ status, setStatus ] = useState( 'idle' ); // idle | loading | ok | error
 		const [ errorMsg, setErrorMsg ] = useState( '' );
 		const [ preview, setPreview ] = useState(
-			cached && cached.embed_src ? cached : null
+			cached && cached.source && cached.type && cached.id ? cached : null
 		);
 
 		// Sync local field when meta changes (load, undo, remote update).
 		useEffect( () => {
 			setInput( url );
-			if ( url && cached && cached.embed_src ) {
+			if ( url && cached && cached.source && cached.type && cached.id ) {
 				setPreview( cached );
 				setStatus( 'ok' );
 			} else if ( ! url ) {
