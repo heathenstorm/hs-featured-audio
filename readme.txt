@@ -1,0 +1,55 @@
+=== HS Featured Audio ===
+Contributors: HeathenStorm
+Tags: audio, spotify, bandcamp, featured, embed, player
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Adds a Featured Audio field (Spotify / Bandcamp) to any post type that supports Featured Images, plus a block that renders the smallest official embed player.
+
+== Description ==
+
+HS Featured Audio lets you attach a Spotify or Bandcamp track, album, playlist, episode, etc. to a post in the same way you attach a Featured Image.
+
+* Paste a public Spotify or Bandcamp URL in the “Featured Audio” panel in the block editor sidebar.
+* On set / save the plugin resolves the URL (for Bandcamp it fetches the page and extracts the numeric IDs needed for the embed).
+* Only the original public URL is required; resolved IDs and embed source are cached in a second meta field for performance.
+* The **Featured Audio Player** block (`hs/audio-player`) can be placed in post templates or single posts. It always uses the current post’s Featured Audio and outputs the smallest official iframe. If none is set, the block renders nothing.
+
+Supported sources (first iteration):
+
+* Spotify – tracks, albums, playlists, artists, shows, episodes
+* Bandcamp – tracks and albums (including custom domains that serve Bandcamp pages)
+
+== Installation ==
+
+1. Upload the `hs-featured-audio` folder to `/wp-content/plugins/`.
+2. Activate the plugin through the ‘Plugins’ menu.
+3. Edit any post (or other post type that supports Featured Images).
+4. Open the sidebar panel **Featured Audio**, paste a Spotify or Bandcamp URL, and click **Set Featured Audio**.
+5. In the Site Editor or a single post, insert the **Featured Audio Player** block where you want the player to appear.
+
+== Frequently Asked Questions ==
+
+= Does it store title, artist, or artwork? =
+
+No. Only the original remote URL is stored. Resolved embed data (source, type, IDs, embed src) is cached for performance but can be regenerated at any time.
+
+= What happens if the remote track is deleted? =
+
+The player will simply fail to load (or show the service’s error state). The plugin does not currently poll for availability.
+
+= Classic editor support? =
+
+This version targets the block editor only.
+
+== Changelog ==
+
+= 0.1.0 =
+* Initial release.
+* Featured Audio meta + sidebar panel.
+* Spotify & Bandcamp URL resolution.
+* `hs/audio-player` dynamic block (smallest embeds).

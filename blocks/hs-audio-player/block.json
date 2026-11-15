@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hs/audio-player",
+	"title": "Featured Audio Player",
+	"category": "media",
+	"icon": "format-audio",
+	"description": "Renders the smallest official Spotify or Bandcamp embed for the post’s Featured Audio. Outputs nothing if none is set.",
+	"keywords": [ "audio", "spotify", "bandcamp", "player", "featured" ],
+	"textdomain": "hs-featured-audio",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"usesContext": [ "postId", "postType" ],
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css"
+}
