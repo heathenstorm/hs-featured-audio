@@ -74,21 +74,23 @@ class HS_Audio_Player_Block {
 			return '';
 		}
 
+		$url = get_post_meta( $post_id, 'hs_featured_audio', true );
+		$url = is_string( $url ) ? trim( $url ) : '';
+		if ( '' === $url ) {
+			return '';
+		}
+
 		$data = get_post_meta( $post_id, 'hs_featured_audio_data', true );
 
-		// Treat missing / empty object as "no resolved data".
+		// Re-resolve when cached data belongs to a different URL.
 		$has_resolved = is_array( $data )
 			&& ! empty( $data['source'] )
 			&& ! empty( $data['type'] )
-			&& ! empty( $data['id'] );
+			&& ! empty( $data['id'] )
+			&& ! empty( $data['original'] )
+			&& $data['original'] === $url;
 
-		// Fallback: URL exists but data was never resolved (or resolution failed).
 		if ( ! $has_resolved ) {
-			$url = get_post_meta( $post_id, 'hs_featured_audio', true );
-			$url = is_string( $url ) ? trim( $url ) : '';
-			if ( '' === $url ) {
-				return '';
-			}
 			$resolved = HS_Featured_Audio_Resolver::resolve( $url );
 			if ( is_wp_error( $resolved ) ) {
 				return '';
@@ -99,6 +101,7 @@ class HS_Audio_Player_Block {
 			update_post_meta( $post_id, 'hs_featured_audio_data', $data );
 		}
 
+		unset( $data['embed_src'] );
 		$iframe = HS_Featured_Audio_Resolver::build_iframe( $data );
 
 		if ( empty( $iframe ) ) {

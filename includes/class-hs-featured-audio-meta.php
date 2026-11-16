@@ -38,10 +38,30 @@ class HS_Featured_Audio_Meta {
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
 		add_action( 'save_post', array( $this, 'on_save_post' ), 20, 2 );
+		add_filter( 'is_protected_meta', array( $this, 'protect_featured_audio_meta' ), 10, 3 );
 
 		// Never persist empty Featured Audio meta — delete the keys instead.
 		add_filter( 'update_post_metadata', array( $this, 'maybe_delete_empty_meta' ), 10, 4 );
 		add_filter( 'add_post_metadata', array( $this, 'maybe_delete_empty_meta' ), 10, 4 );
+	}
+
+	/**
+	 * Keep Featured Audio keys out of the classic Custom Fields metabox.
+	 *
+	 * @param bool   $protected Whether the key is protected.
+	 * @param string $meta_key  Metadata key.
+	 * @param string $meta_type Metadata type.
+	 * @return bool
+	 */
+	public function protect_featured_audio_meta( $protected, $meta_key, $meta_type ) {
+		if (
+			'post' === $meta_type
+			&& in_array( $meta_key, array( 'hs_featured_audio', 'hs_featured_audio_data' ), true )
+		) {
+			return true;
+		}
+
+		return $protected;
 	}
 
 	/**

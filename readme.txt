@@ -4,7 +4,7 @@ Tags: audio, spotify, bandcamp, featured, embed, player
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,7 +15,8 @@ Adds a Featured Audio field (Spotify / Bandcamp) to any post type that supports 
 HS Featured Audio lets you attach a Spotify or Bandcamp track, album, playlist, episode, etc. to a post in the same way you attach a Featured Image.
 
 * Paste a public Spotify or Bandcamp URL in the “Featured Audio” panel in the block editor sidebar.
-* On set / save the plugin resolves the URL (for Bandcamp it fetches the page and extracts the numeric IDs needed for the embed).
+* On set / save the plugin resolves the URL through its provider resolver (for Bandcamp it fetches the page and extracts the numeric IDs needed for the embed).
+* The Featured Audio meta keys are excluded from the classic Custom Fields metabox so stale values cannot overwrite a change on post save.
 * Only the original public URL is required; resolved IDs and embed source are cached in a second meta field for performance.
 * The **Featured Audio Player** block (`hs/audio-player`) can be placed in post templates or single posts. It always uses the current post’s Featured Audio and outputs the smallest official iframe. If none is set, the block renders nothing.
 
@@ -47,6 +48,10 @@ The player will simply fail to load (or show the service’s error state). The p
 This version targets the block editor only.
 
 == Changelog ==
+
+= 0.1.1 =
+* Prevent stale classic Custom Fields values from overwriting Featured Audio.
+* Render cached data only when it matches the current URL.
 
 = 0.1.0 =
 * Initial release.
