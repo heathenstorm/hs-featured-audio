@@ -17,7 +17,7 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 	 */
 	public function supports_url( $url, $host = '' ) {
 		$host = strtolower( (string) $host );
-		return false !== strpos( $host, 'bandcamp.com' ) || self::is_allowed_bandcamp_host( $host );
+		return self::is_allowed_bandcamp_host( $host );
 	}
 
 	/**

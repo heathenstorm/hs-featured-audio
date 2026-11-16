@@ -17,7 +17,8 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 	 */
 	public function supports_url( $url, $host = '' ) {
 		$host = strtolower( (string) $host );
-		return false !== strpos( $host, 'spotify.com' ) || false !== strpos( $host, 'spotify.link' );
+		return self::is_allowed_host( $host, 'spotify.com' )
+			|| self::is_allowed_host( $host, 'spotify.link' );
 	}
 
 	/**
@@ -90,5 +91,16 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 			$height,
 			esc_attr__( 'Spotify player', 'hs-featured-audio' )
 		);
+	}
+
+	/**
+	 * Check whether a hostname is a domain or subdomain of a Spotify host.
+	 *
+	 * @param string $host   Hostname.
+	 * @param string $domain Spotify domain.
+	 * @return bool
+	 */
+	private static function is_allowed_host( $host, $domain ) {
+		return $domain === $host || (bool) preg_match( '/\.' . preg_quote( $domain, '/' ) . '$/i', $host );
 	}
 }
