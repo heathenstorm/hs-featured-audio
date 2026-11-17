@@ -13,13 +13,6 @@ defined( 'ABSPATH' ) || exit;
 class HS_Featured_Audio_Resolver {
 
 	/**
-	 * Supported sources.
-	 *
-	 * @var string[]
-	 */
-	const SOURCES = array( 'spotify', 'bandcamp' );
-
-	/**
 	 * Get provider list.
 	 *
 	 * @return HS_Featured_Audio_Provider[]

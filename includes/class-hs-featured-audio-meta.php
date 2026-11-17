@@ -141,8 +141,6 @@ class HS_Featured_Audio_Meta {
 			'hs-featured-audio-editor',
 			'hsFeaturedAudio',
 			array(
-				'restUrl'   => esc_url_raw( rest_url( 'hs-featured-audio/v1/' ) ),
-				'nonce'     => wp_create_nonce( 'wp_rest' ),
 				'postTypes' => get_post_types_by_support( 'thumbnail' ),
 			)
 		);

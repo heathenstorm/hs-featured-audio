@@ -32,8 +32,8 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 	 * {@inheritdoc}
 	 */
 	public function resolve( $url ) {
-		$original_url = $url;
-		$host         = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		$original_url  = $url;
+		$host          = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 		$is_short_link = self::is_allowed_host( $host, 'spotify.link' );
 
 		if ( $is_short_link ) {
@@ -102,11 +102,7 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 			if ( $code >= 200 && $code < 300 ) {
 				$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 				if ( self::is_allowed_host( $host, 'spotify.app.link' ) ) {
-					$destination = self::get_spotify_destination_from_html( wp_remote_retrieve_body( $response ) );
-					if ( is_wp_error( $destination ) ) {
-						return $destination;
-					}
-					return $destination;
+					return self::get_spotify_destination_from_html( wp_remote_retrieve_body( $response ) );
 				}
 
 				return new WP_Error(

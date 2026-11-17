@@ -95,18 +95,6 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 			}
 		}
 
-		$parts = array();
-		if ( $album_id ) {
-			$parts[] = 'album=' . $album_id;
-			$parts[] = 'track=' . $item_id;
-		} else {
-			$parts[] = $type . '=' . $item_id;
-		}
-		$parts[] = 'size=small';
-		$parts[] = 'bgcol=333333';
-		$parts[] = 'linkcol=e6945a';
-		$parts[] = 'transparent=true';
-
 		return array(
 			'source'   => 'bandcamp',
 			'type'     => $type,
@@ -271,10 +259,6 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 	private static function is_allowed_bandcamp_host( $host ) {
 		if ( '' === $host ) {
 			return false;
-		}
-
-		if ( 'bandcamp.com' === $host ) {
-			return true;
 		}
 
 		return (bool) preg_match( '/(^|\.)bandcamp\.com$/i', $host );
