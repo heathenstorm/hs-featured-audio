@@ -88,7 +88,9 @@
 				data: { url: trimmed },
 			} )
 				.then( function ( data ) {
-					writeMeta( data.original || trimmed, data );
+				const resolvedUrl = data.original || trimmed;
+				setInput( resolvedUrl );
+				writeMeta( resolvedUrl, data );
 					setPreview( data );
 					setStatus( 'ok' );
 				} )
