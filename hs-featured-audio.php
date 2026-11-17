@@ -4,7 +4,7 @@
  * Plugin URI:        https://example.com/hs-featured-audio
  * Description:       Adds a Featured Audio field (Spotify / Bandcamp) to posts and an Audio Player block that renders the smallest official embed.
  * Version:           0.1.1
- * Requires at least: 6.0
+ * Requires at least: 7.0
  * Requires PHP:      7.4
  * Author:            HS
  * License:           GPL-2.0-or-later

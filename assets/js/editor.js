@@ -18,12 +18,15 @@
 			return select( 'core/editor' ).getCurrentPostType();
 		}, [] );
 
-		// Only show on post types that support thumbnails.
 		const supported = ( window.hsFeaturedAudio && window.hsFeaturedAudio.postTypes ) || [];
-		if ( supported.length && -1 === supported.indexOf( postType ) ) {
+		if ( ! postType || ( supported.length && -1 === supported.indexOf( postType ) ) ) {
 			return null;
 		}
 
+		return el( FeaturedAudioPanelFields, { postType: postType } );
+	}
+
+	function FeaturedAudioPanelFields( { postType } ) {
 		// Same pattern as core post meta / featured image: edit via entity prop,
 		// persist on the normal post Update/save request.
 		const [ meta, setMeta ] = useEntityProp( 'postType', postType, 'meta' );
