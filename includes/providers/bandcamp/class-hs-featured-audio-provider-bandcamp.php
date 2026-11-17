@@ -39,31 +39,16 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 			);
 		}
 
-		$response = wp_remote_get(
-			$url,
-			array(
-				'timeout'    => 12,
-				'user-agent' => 'HS-Featured-Audio/' . HS_FEATURED_AUDIO_VERSION . '; ' . home_url(),
-				'headers'    => array(
-					'Accept' => 'text/html',
-				),
-			)
-		);
-
-		if ( is_wp_error( $response ) ) {
-			return $response;
+		if ( ! self::is_valid_bandcamp_url( $url ) ) {
+			return new WP_Error(
+				'bandcamp_invalid_url',
+				__( 'Bandcamp URLs must use HTTPS and cannot include a port or credentials.', 'hs-featured-audio' )
+			);
 		}
 
-		$code = wp_remote_retrieve_response_code( $response );
-		if ( $code < 200 || $code >= 300 ) {
-			return new WP_Error(
-				'bandcamp_http',
-				sprintf(
-					/* translators: %d: HTTP status code */
-					__( 'Bandcamp returned HTTP %d.', 'hs-featured-audio' ),
-					$code
-				)
-			);
+		$response = $this->fetch_bandcamp_page( $url );
+		if ( is_wp_error( $response ) ) {
+			return $response;
 		}
 
 		$body = wp_remote_retrieve_body( $response );
@@ -129,6 +114,101 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 			'album_id' => $album_id,
 			'original' => $url,
 		);
+	}
+
+	/**
+	 * Fetch a Bandcamp page while validating each redirect destination.
+	 *
+	 * @param string $url Bandcamp page URL.
+	 * @return array|WP_Error HTTP response or an error.
+	 */
+	private function fetch_bandcamp_page( $url ) {
+		for ( $redirects = 0; $redirects <= 5; $redirects++ ) {
+			if ( ! self::is_valid_bandcamp_url( $url ) ) {
+				return new WP_Error(
+					'bandcamp_redirect_destination',
+					__( 'Bandcamp redirects must use HTTPS and remain on a Bandcamp host.', 'hs-featured-audio' )
+				);
+			}
+
+			$response = wp_safe_remote_get(
+				$url,
+				array(
+					'timeout'             => 12,
+					'redirection'         => 0,
+					'limit_response_size' => 2 * MB_IN_BYTES,
+					'user-agent'          => 'HS-Featured-Audio/' . HS_FEATURED_AUDIO_VERSION . '; ' . home_url(),
+					'headers'             => array(
+						'Accept' => 'text/html',
+					),
+				)
+			);
+
+			if ( is_wp_error( $response ) ) {
+				return $response;
+			}
+
+			$code = wp_remote_retrieve_response_code( $response );
+			if ( $code >= 200 && $code < 300 ) {
+				return $response;
+			}
+
+			if ( $code < 300 || $code >= 400 ) {
+				return new WP_Error(
+					'bandcamp_http',
+					sprintf(
+						/* translators: %d: HTTP status code */
+						__( 'Bandcamp returned HTTP %d.', 'hs-featured-audio' ),
+						$code
+					)
+				);
+			}
+
+			if ( 5 === $redirects ) {
+				return new WP_Error(
+					'bandcamp_redirect_limit',
+					__( 'Bandcamp page exceeded the redirect limit.', 'hs-featured-audio' )
+				);
+			}
+
+			$location = wp_remote_retrieve_header( $response, 'location' );
+			if ( ! is_string( $location ) || '' === trim( $location ) ) {
+				return new WP_Error(
+					'bandcamp_redirect_location',
+					__( 'Bandcamp returned a redirect without a destination.', 'hs-featured-audio' )
+				);
+			}
+
+			$url = WP_Http::make_absolute_url( trim( $location ), $url );
+		}
+
+		return new WP_Error(
+			'bandcamp_redirect_limit',
+			__( 'Bandcamp page exceeded the redirect limit.', 'hs-featured-audio' )
+		);
+	}
+
+	/**
+	 * Check that a URL uses HTTPS and a Bandcamp host without URL credentials or ports.
+	 *
+	 * @param string $url URL to validate.
+	 * @return bool
+	 */
+	private static function is_valid_bandcamp_url( $url ) {
+		$parts = wp_parse_url( $url );
+		if (
+			! is_array( $parts )
+			|| empty( $parts['scheme'] )
+			|| 'https' !== strtolower( $parts['scheme'] )
+			|| empty( $parts['host'] )
+			|| isset( $parts['port'] )
+			|| isset( $parts['user'] )
+			|| isset( $parts['pass'] )
+		) {
+			return false;
+		}
+
+		return self::is_allowed_bandcamp_host( strtolower( $parts['host'] ) );
 	}
 
 	/**

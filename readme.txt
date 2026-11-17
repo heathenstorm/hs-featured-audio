@@ -4,7 +4,7 @@ Tags: audio, spotify, bandcamp, featured, embed, player
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,14 +17,14 @@ HS Featured Audio lets you attach a Spotify or Bandcamp track, album, playlist, 
 * Paste a public Spotify or Bandcamp URL in the “Featured Audio” panel in the block editor sidebar.
 * On set / save the plugin resolves the URL through its provider resolver (for Bandcamp it fetches the page and extracts the numeric IDs needed for the embed).
 * The Featured Audio meta keys are excluded from the classic Custom Fields metabox so stale values cannot overwrite a change on post save.
-* Only the original public URL is required; resolved IDs and embed source are cached in a second meta field for performance.
+* Only a public service URL is required; resolved IDs and embed source are cached in a second meta field for performance.
 * Spotify short links are resolved to a clean `open.spotify.com` URL in the field and post metadata.
 * The **Featured Audio Player** block (`hs/audio-player`) can be placed in post templates or single posts. It always uses the current post’s Featured Audio and outputs the smallest official iframe. If none is set, the block renders nothing.
 
 Supported sources (first iteration):
 
 * Spotify – tracks, albums, playlists, artists, shows, episodes, and `spotify.link` short URLs to supported content
-* Bandcamp – tracks and albums (including custom domains that serve Bandcamp pages)
+* Bandcamp – tracks and albums on Bandcamp domains
 
 == Installation ==
 
@@ -38,7 +38,7 @@ Supported sources (first iteration):
 
 = Does it store title, artist, or artwork? =
 
-No. Only the original remote URL is stored. Resolved embed data (source, type, IDs, embed src) is cached for performance but can be regenerated at any time.
+No. The service URL is stored; Spotify short links are normalized to their `open.spotify.com` URL. Resolved embed data (source, type, IDs, embed src) is cached for performance but can be regenerated at any time.
 
 = What happens if the remote track is deleted? =
 
@@ -49,6 +49,9 @@ The player will simply fail to load (or show the service’s error state). The p
 This version targets the block editor only.
 
 == Changelog ==
+
+= 0.1.3 =
+* Validate Bandcamp redirects and reject off-site destinations.
 
 = 0.1.2 =
 * Resolve Spotify short links to their canonical `open.spotify.com` URL.
