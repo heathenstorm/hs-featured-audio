@@ -33,7 +33,7 @@
 						'p',
 						{ style: { margin: '8px 0 0', fontSize: '13px' } },
 						__(
-							'Renders the Spotify, Deezer, or Bandcamp embed for this post’s Featured Audio. Nothing is shown if none is set.',
+							'Renders the Spotify, Deezer, Tidal, or Bandcamp embed for this post’s Featured Audio. Nothing is shown if none is set.',
 							'hs-featured-audio'
 						)
 					)

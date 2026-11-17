@@ -132,13 +132,13 @@
 				el( TextControl, {
 					label: __( 'Track / Album / Playlist URL', 'hs-featured-audio' ),
 					help: __(
-						'Paste a Spotify, Deezer, or Bandcamp URL. Supported: tracks, albums, playlists, episodes, etc.',
+						'Paste a Spotify, Deezer, Tidal, or Bandcamp URL. Supported: tracks, albums, playlists, episodes, etc.',
 						'hs-featured-audio'
 					),
 					value: input,
 					onChange: setInput,
 					placeholder:
-						'https://open.spotify.com/track/…, https://www.deezer.com/track/…, or https://….bandcamp.com/track/…',
+						'https://open.spotify.com/track/…, https://tidal.com/track/…, or a Deezer or Bandcamp URL',
 					type: 'url',
 				} ),
 				el(

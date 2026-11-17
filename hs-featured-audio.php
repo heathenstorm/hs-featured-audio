@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       HS Featured Audio
  * Plugin URI:        https://example.com/hs-featured-audio
- * Description:       Adds a Featured Audio field (Spotify / Deezer / Bandcamp) to posts and an Audio Player block.
- * Version:           0.1.4
+ * Description:       Adds a Featured Audio field (Spotify / Deezer / Tidal / Bandcamp) to posts and an Audio Player block.
+ * Version:           0.1.5
  * Requires at least: 7.0
  * Requires PHP:      7.4
  * Author:            HS
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HS_FEATURED_AUDIO_VERSION', '0.1.4' );
+define( 'HS_FEATURED_AUDIO_VERSION', '0.1.5' );
 define( 'HS_FEATURED_AUDIO_FILE', __FILE__ );
 define( 'HS_FEATURED_AUDIO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'HS_FEATURED_AUDIO_URL', plugin_dir_url( __FILE__ ) );
@@ -25,6 +25,7 @@ require_once HS_FEATURED_AUDIO_PATH . 'includes/providers/class-hs-featured-audi
 require_once HS_FEATURED_AUDIO_PATH . 'includes/providers/spotify/class-hs-featured-audio-provider-spotify.php';
 require_once HS_FEATURED_AUDIO_PATH . 'includes/providers/bandcamp/class-hs-featured-audio-provider-bandcamp.php';
 require_once HS_FEATURED_AUDIO_PATH . 'includes/providers/deezer/class-hs-featured-audio-provider-deezer.php';
+require_once HS_FEATURED_AUDIO_PATH . 'includes/providers/tidal/class-hs-featured-audio-provider-tidal.php';
 require_once HS_FEATURED_AUDIO_PATH . 'includes/class-hs-featured-audio.php';
 require_once HS_FEATURED_AUDIO_PATH . 'includes/class-hs-featured-audio-resolver.php';
 require_once HS_FEATURED_AUDIO_PATH . 'includes/class-hs-featured-audio-meta.php';
