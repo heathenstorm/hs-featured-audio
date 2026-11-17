@@ -5,8 +5,8 @@
 	"title": "Featured Audio Player",
 	"category": "media",
 	"icon": "format-audio",
-	"description": "Renders the smallest official Spotify or Bandcamp embed for the post’s Featured Audio. Outputs nothing if none is set.",
-	"keywords": [ "audio", "spotify", "bandcamp", "player", "featured" ],
+	"description": "Renders the official Spotify, Deezer, or Bandcamp embed for the post’s Featured Audio. Outputs nothing if none is set.",
+	"keywords": [ "audio", "spotify", "deezer", "bandcamp", "player", "featured" ],
 	"textdomain": "hs-featured-audio",
 	"supports": {
 		"html": false,

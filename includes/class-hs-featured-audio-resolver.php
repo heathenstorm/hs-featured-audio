@@ -24,6 +24,7 @@ class HS_Featured_Audio_Resolver {
 			$providers = array(
 				new HS_Featured_Audio_Provider_Spotify(),
 				new HS_Featured_Audio_Provider_Bandcamp(),
+				new HS_Featured_Audio_Provider_Deezer(),
 			);
 		}
 
@@ -35,7 +36,7 @@ class HS_Featured_Audio_Resolver {
 	 *
 	 * @param string $url Public track/album/playlist URL.
 	 * @return array|WP_Error {
-	 *     @type string $source    'spotify'|'bandcamp'
+	 *     @type string $source    'spotify'|'bandcamp'|'deezer'
 	 *     @type string $type      track|album|playlist|artist|show|episode|...
 	 *     @type string $id        Primary ID
 	 *     @type string $album_id  (Bandcamp only, when available)
@@ -64,7 +65,7 @@ class HS_Featured_Audio_Resolver {
 
 		return new WP_Error(
 			'unsupported_source',
-			__( 'Only Spotify and Bandcamp URLs are supported.', 'hs-featured-audio' )
+			__( 'Only Spotify, Deezer, and Bandcamp URLs are supported.', 'hs-featured-audio' )
 		);
 	}
 
