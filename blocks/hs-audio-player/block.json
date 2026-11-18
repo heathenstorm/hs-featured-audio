@@ -11,6 +11,9 @@
 	"supports": {
 		"html": false,
 		"align": [ "wide", "full" ],
+		"dimensions":{
+			"minWidth": true
+		},
 		"spacing": {
 			"margin": true,
 			"padding": true

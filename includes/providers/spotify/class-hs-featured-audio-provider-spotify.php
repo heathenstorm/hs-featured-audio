@@ -214,7 +214,7 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 		}
 
 		return sprintf(
-			'https://open.spotify.com/embed/%s/%s',
+			'https://open.spotify.com/embed/%s/%s?theme=0',
 			rawurlencode( $data['type'] ),
 			rawurlencode( $data['id'] )
 		);
@@ -230,10 +230,10 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 		}
 
 		$src    = esc_url( $src );
-		$height = 152;
+		$height = 80;
 
 		return sprintf(
-			'<iframe style="border-radius:12px" src="%s" width="100%%" height="%d" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="%s"></iframe>',
+			'<iframe src="%s" width="100%%" height="%d" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="%s"></iframe>',
 			$src,
 			$height,
 			esc_attr__( 'Spotify player', 'hs-featured-audio' )

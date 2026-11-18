@@ -202,11 +202,13 @@ class HS_Featured_Audio_Provider_Deezer extends HS_Featured_Audio_Provider {
 		if ( '' === $src ) {
 			return '';
 		}
+		$height = 300;
 
 		return sprintf(
-			'<iframe title="%s" src="%s" width="100%%" height="300" frameBorder="0" allowtransparency="true" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>',
+			'<iframe title="%s" src="%s" width="100%%" height="%d" frameBorder="0" allowtransparency="true" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>',
 			esc_attr__( 'Deezer player', 'hs-featured-audio' ),
-			esc_url( $src )
+			esc_url( $src ),
+			$height
 		);
 	}
 }

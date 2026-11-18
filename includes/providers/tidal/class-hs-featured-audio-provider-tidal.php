@@ -128,10 +128,13 @@ class HS_Featured_Audio_Provider_Tidal extends HS_Featured_Audio_Provider {
 			return '';
 		}
 
+		$height= 352;
+		
 		return sprintf(
-			'<iframe title="%s" src="%s" style="color-scheme: dark" width="100%%" height="352" frameBorder="0" allow="autoplay; encrypted-media; fullscreen; clipboard-write" loading="lazy"></iframe>',
+			'<iframe title="%s" src="%s" style="color-scheme: dark" width="100%%" height="%d" frameBorder="0" allow="autoplay; encrypted-media; fullscreen; clipboard-write" loading="lazy"></iframe>',
 			esc_attr__( 'Tidal player', 'hs-featured-audio' ),
-			esc_url( $src )
+			esc_url( $src ),
+			$height
 		);
 	}
 }

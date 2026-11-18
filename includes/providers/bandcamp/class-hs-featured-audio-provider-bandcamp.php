@@ -222,10 +222,12 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 		} else {
 			$parts[] = $type . '=' . $id;
 		}
+		//$parts[] = 'size=large';
 		$parts[] = 'size=small';
 		$parts[] = 'bgcol=333333';
 		$parts[] = 'linkcol=e6945a';
 		$parts[] = 'transparent=true';
+		
 
 		return 'https://bandcamp.com/EmbeddedPlayer/' . implode( '/', $parts ) . '/';
 	}
