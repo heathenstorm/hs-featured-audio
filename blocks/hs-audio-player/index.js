@@ -6,10 +6,10 @@
 	const { createElement: el } = wp.element;
 	const { __ } = wp.i18n;
 
-	registerBlockType( 'hs/audio-player', {
+	registerBlockType( 'hs-featured-audio/audio-player', {
 		edit: function () {
 			const blockProps = useBlockProps( {
-				className: 'hs-audio-player hs-audio-player--editor',
+				className: 'hs-featured-audio__audio-player hs-featured-audio-player--editor',
 			} );
 
 			return el(

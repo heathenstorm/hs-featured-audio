@@ -6,7 +6,7 @@
  * Version:           0.1.5
  * Requires at least: 7.0
  * Requires PHP:      7.4
- * Author:            HS
+ * Author:            HeathenStorm
  * License:           GPL-2.0-or-later
  * Text Domain:       hs-featured-audio
  */

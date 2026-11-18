@@ -1,13 +1,13 @@
-.hs-audio-player {
+.hs-featured-audio-player {
 	line-height: 0; /* remove extra gap under iframes */
 }
 
-.hs-audio-player iframe {
+.hs-featured-audio-player iframe {
 	max-width: 100%;
 	display: block;
 }
 
 /* Spotify compact player already has its own radius; keep Bandcamp flush. */
-.hs-audio-player--bandcamp iframe {
+.hs-featured-audio-player--bandcamp iframe {
 	border-radius: 0;
 }
