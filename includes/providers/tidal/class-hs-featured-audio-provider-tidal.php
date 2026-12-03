@@ -12,18 +12,13 @@ defined( 'ABSPATH' ) || exit;
  */
 class HS_Featured_Audio_Provider_Tidal extends HS_Featured_Audio_Provider {
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function supports_url( $url, $host = '' ) {
-		return self::is_allowed_host( strtolower( (string) $host ) );
-	}
+	protected $source = 'tidal';
 
 	/**
 	 * {@inheritdoc}
 	 */
-	public function supports_data( array $data ) {
-		return ! empty( $data['source'] ) && 'tidal' === $data['source'];
+	public function supports_host( $host ) {
+		return self::is_allowed_host( $host, 'tidal.com' );
 	}
 
 	/**
@@ -70,30 +65,8 @@ class HS_Featured_Audio_Provider_Tidal extends HS_Featured_Audio_Provider {
 	 * @return bool
 	 */
 	private static function is_valid_tidal_url( $url ) {
-		$parts = wp_parse_url( $url );
-		if (
-			! is_array( $parts )
-			|| empty( $parts['scheme'] )
-			|| 'https' !== strtolower( $parts['scheme'] )
-			|| empty( $parts['host'] )
-			|| isset( $parts['port'] )
-			|| isset( $parts['user'] )
-			|| isset( $parts['pass'] )
-		) {
-			return false;
-		}
-
-		return self::is_allowed_host( strtolower( $parts['host'] ) );
-	}
-
-	/**
-	 * Check whether a hostname is a domain or subdomain of Tidal.
-	 *
-	 * @param string $host Hostname.
-	 * @return bool
-	 */
-	private static function is_allowed_host( $host ) {
-		return 'tidal.com' === $host || (bool) preg_match( '/\.tidal\.com$/i', $host );
+		$host = self::get_secure_url_host( $url );
+		return false !== $host && self::is_allowed_host( $host, 'tidal.com' );
 	}
 
 	/**
@@ -105,7 +78,7 @@ class HS_Featured_Audio_Provider_Tidal extends HS_Featured_Audio_Provider {
 
 		if (
 			empty( $data['source'] )
-			|| 'tidal' !== $data['source']
+			|| $this->source !== $data['source']
 			|| ! in_array( $type, array( 'track', 'album' ), true )
 			|| ! preg_match( '/^[0-9]+$/', $id )
 		) {

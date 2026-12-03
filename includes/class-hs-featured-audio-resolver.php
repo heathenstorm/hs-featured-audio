@@ -59,7 +59,7 @@ class HS_Featured_Audio_Resolver {
 		$host = strtolower( $host );
 
 		foreach ( self::get_providers() as $provider ) {
-			if ( $provider->supports_url( $url, $host ) ) {
+			if ( $provider->supports_host( $host ) ) {
 				return $provider->resolve( $url );
 			}
 		}
@@ -79,9 +79,6 @@ class HS_Featured_Audio_Resolver {
 	public static function build_iframe( array $data ) {
 		foreach ( self::get_providers() as $provider ) {
 			if ( $provider->supports_data( $data ) ) {
-				if ( empty( $data['embed_src'] ) ) {
-					$data['embed_src'] = $provider->build_embed_src( $data );
-				}
 				return $provider->build_iframe( $data );
 			}
 		}

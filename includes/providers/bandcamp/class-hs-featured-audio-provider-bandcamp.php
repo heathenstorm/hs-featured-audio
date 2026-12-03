@@ -12,19 +12,13 @@ defined( 'ABSPATH' ) || exit;
  */
 class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function supports_url( $url, $host = '' ) {
-		$host = strtolower( (string) $host );
-		return self::is_allowed_bandcamp_host( $host );
-	}
+	protected $source = 'bandcamp';
 
 	/**
 	 * {@inheritdoc}
 	 */
-	public function supports_data( array $data ) {
-		return ! empty( $data['source'] ) && 'bandcamp' === $data['source'];
+	public function supports_host( $host ) {
+		return self::is_allowed_host( $host, 'bandcamp.com' );
 	}
 
 	/**
@@ -32,7 +26,7 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 	 */
 	public function resolve( $url ) {
 		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
-		if ( ! self::is_allowed_bandcamp_host( $host ) ) {
+		if ( ! self::is_allowed_host( $host, 'bandcamp.com' ) ) {
 			return new WP_Error(
 				'bandcamp_unsupported_host',
 				__( 'Only Bandcamp URLs are supported for embed resolution.', 'hs-featured-audio' )
@@ -183,27 +177,15 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 	 * @return bool
 	 */
 	private static function is_valid_bandcamp_url( $url ) {
-		$parts = wp_parse_url( $url );
-		if (
-			! is_array( $parts )
-			|| empty( $parts['scheme'] )
-			|| 'https' !== strtolower( $parts['scheme'] )
-			|| empty( $parts['host'] )
-			|| isset( $parts['port'] )
-			|| isset( $parts['user'] )
-			|| isset( $parts['pass'] )
-		) {
-			return false;
-		}
-
-		return self::is_allowed_bandcamp_host( strtolower( $parts['host'] ) );
+		$host = self::get_secure_url_host( $url );
+		return false !== $host && self::is_allowed_host( $host, 'bandcamp.com' );
 	}
 
 	/**
 	 * {@inheritdoc}
 	 */
 	public function build_embed_src( array $data ) {
-		if ( empty( $data['source'] ) || 'bandcamp' !== $data['source'] ) {
+		if ( empty( $data['source'] ) || $this->source !== $data['source'] ) {
 			return '';
 		}
 
@@ -250,19 +232,5 @@ class HS_Featured_Audio_Provider_Bandcamp extends HS_Featured_Audio_Provider {
 			$src,
 			esc_attr__( 'Bandcamp player', 'hs-featured-audio' )
 		);
-	}
-
-	/**
-	 * Only allow Bandcamp hosts to be fetched.
-	 *
-	 * @param string $host Hostname.
-	 * @return bool
-	 */
-	private static function is_allowed_bandcamp_host( $host ) {
-		if ( '' === $host ) {
-			return false;
-		}
-
-		return (bool) preg_match( '/(^|\.)bandcamp\.com$/i', $host );
 	}
 }

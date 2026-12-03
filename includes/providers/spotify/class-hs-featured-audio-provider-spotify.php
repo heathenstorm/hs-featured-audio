@@ -12,20 +12,15 @@ defined( 'ABSPATH' ) || exit;
  */
 class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 
-	/**
-	 * {@inheritdoc}
-	 */
-	public function supports_url( $url, $host = '' ) {
-		$host = strtolower( (string) $host );
-		return self::is_allowed_host( $host, 'spotify.com' )
-			|| self::is_allowed_host( $host, 'spotify.link' );
-	}
+	protected $source = 'spotify';
 
 	/**
 	 * {@inheritdoc}
 	 */
-	public function supports_data( array $data ) {
-		return ! empty( $data['source'] ) && 'spotify' === $data['source'];
+	public function supports_host( $host ) {
+		$host = strtolower( (string) $host );
+		return self::is_allowed_host( $host, 'spotify.com' )
+			|| self::is_allowed_host( $host, 'spotify.link' );
 	}
 
 	/**
@@ -182,20 +177,11 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 	 * @return bool
 	 */
 	private static function is_valid_short_link_url( $url ) {
-		$parts = wp_parse_url( $url );
-		if (
-			! is_array( $parts )
-			|| empty( $parts['scheme'] )
-			|| 'https' !== strtolower( $parts['scheme'] )
-			|| empty( $parts['host'] )
-			|| isset( $parts['port'] )
-			|| isset( $parts['user'] )
-			|| isset( $parts['pass'] )
-		) {
+		$host = self::get_secure_url_host( $url );
+		if ( false === $host ) {
 			return false;
 		}
 
-		$host = strtolower( $parts['host'] );
 		return self::is_allowed_host( $host, 'spotify.link' )
 			|| self::is_allowed_host( $host, 'spotify.app.link' )
 			|| self::is_allowed_host( $host, 'spotify.com' );
@@ -205,7 +191,7 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 	 * {@inheritdoc}
 	 */
 	public function build_embed_src( array $data ) {
-		if ( empty( $data['source'] ) || 'spotify' !== $data['source'] ) {
+		if ( empty( $data['source'] ) || $this->source !== $data['source'] ) {
 			return '';
 		}
 
@@ -238,16 +224,5 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 			$height,
 			esc_attr__( 'Spotify player', 'hs-featured-audio' )
 		);
-	}
-
-	/**
-	 * Check whether a hostname is a domain or subdomain of a Spotify host.
-	 *
-	 * @param string $host   Hostname.
-	 * @param string $domain Spotify domain.
-	 * @return bool
-	 */
-	private static function is_allowed_host( $host, $domain ) {
-		return $domain === $host || (bool) preg_match( '/\.' . preg_quote( $domain, '/' ) . '$/i', $host );
 	}
 }
