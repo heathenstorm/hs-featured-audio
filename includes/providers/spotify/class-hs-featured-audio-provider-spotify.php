@@ -27,7 +27,6 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 	 * {@inheritdoc}
 	 */
 	public function resolve( $url ) {
-		$original_url  = $url;
 		$host          = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 		$is_short_link = self::is_allowed_host( $host, 'spotify.link' );
 
@@ -51,9 +50,7 @@ class HS_Featured_Audio_Provider_Spotify extends HS_Featured_Audio_Provider {
 		$type = $m[1];
 		$id   = $m[2];
 
-		$resolved_url = $is_short_link
-			? sprintf( 'https://open.spotify.com/%s/%s', $type, $id )
-			: $original_url;
+		$resolved_url = sprintf( 'https://open.spotify.com/%s/%s', $type, $id );
 
 		return array(
 			'source'   => 'spotify',
