@@ -80,9 +80,14 @@ assert_same(
 	'The track should produce the Tidal embed URL.'
 );
 assert_same(
-	'<iframe title="Tidal player" src="https://embed.tidal.com/tracks/462742947" style="color-scheme: dark" width="100%" height="352" frameBorder="0" allow="autoplay; encrypted-media; fullscreen; clipboard-write" loading="lazy"></iframe>',
+	'<iframe title="Tidal player" src="https://embed.tidal.com/tracks/462742947" style="color-scheme: dark" width="100%" height="120" frameBorder="0" allow="autoplay; encrypted-media; fullscreen; clipboard-write" loading="lazy"></iframe>',
 	$provider->build_iframe( $short_track ),
-	'The track should render as a Tidal iframe.'
+	'The track should render as a horizontal Tidal iframe.'
+);
+assert_same(
+	'<iframe title="Tidal player" src="https://embed.tidal.com/albums/462742934" style="color-scheme: dark" width="100%" height="352" frameBorder="0" allow="autoplay; encrypted-media; fullscreen; clipboard-write" loading="lazy"></iframe>',
+	$provider->build_iframe( $album ),
+	'The album should retain the taller Tidal iframe for its track list.'
 );
 
 assert_same(
