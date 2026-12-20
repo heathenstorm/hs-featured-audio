@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       HS Featured Audio
- * Plugin URI:        https://example.com/hs-featured-audio
+ * Plugin URI:        https://heathenstorm.com/2026/12/20/de-spotifying-the-website/
  * Description:       Adds a Featured Audio field (Spotify / Deezer / Tidal / Bandcamp) to posts and an Audio Player block.
  * Version:           0.2.0
  * Requires at least: 7.0
