@@ -2,9 +2,9 @@
 Contributors: HeathenStorm
 Tags: audio, spotify, deezer, tidal, bandcamp, featured, embed, player
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.5
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ HS Featured Audio lets you attach a Spotify, Deezer, Tidal, or Bandcamp track, a
 * Spotify short links are resolved to a clean `open.spotify.com` URL in the field and post metadata.
 * Deezer short links are resolved to a clean `www.deezer.com` URL in the field and post metadata.
 * Tidal track URLs are normalized to a clean `tidal.com/track` URL in the field and post metadata.
-* The **Featured Audio Player** block (`hs/audio-player`) can be placed in post templates or single posts. It always uses the current post’s Featured Audio and outputs the smallest official iframe. If none is set, the block renders nothing.
+* The **Featured Audio Player** block (`hs-featured-audio/audio-player`) can be placed in post templates or single posts. It always uses the current post’s Featured Audio and outputs the smallest official iframe. If none is set, the block renders nothing.
 
 Supported sources (first iteration):
 
@@ -54,6 +54,10 @@ This version targets the block editor only.
 
 == Changelog ==
 
+= 0.2.0 =
+* Ready release for Live deployment.
+* Adjusted height of Deezer and Tidal players.
+
 = 0.1.5 =
 * Add Tidal track and album embeds.
 
@@ -74,4 +78,4 @@ This version targets the block editor only.
 * Initial release.
 * Featured Audio meta + sidebar panel.
 * Spotify & Bandcamp URL resolution.
-* `hs/audio-player` dynamic block (smallest embeds).
+* `hs-featured-audio/audio-player` dynamic block (smallest embeds).

@@ -1,6 +1,6 @@
 <?php
 /**
- * hs/audio-player Gutenberg block.
+ * hs-featured-audio/audio-player Gutenberg block.
  *
  * @package HS_Featured_Audio
  */

@@ -80,7 +80,7 @@ assert_same(
 	'The track should produce the Tidal embed URL.'
 );
 assert_same(
-	'<iframe title="Tidal player" src="https://embed.tidal.com/tracks/462742947" style="color-scheme: dark" width="100%" height="120" frameBorder="0" allow="autoplay; encrypted-media; fullscreen; clipboard-write" loading="lazy"></iframe>',
+	'<iframe title="Tidal player" src="https://embed.tidal.com/tracks/462742947" style="color-scheme: dark" width="100%" height="128" frameBorder="0" allow="autoplay; encrypted-media; fullscreen; clipboard-write" loading="lazy"></iframe>',
 	$provider->build_iframe( $short_track ),
 	'The track should render as a horizontal Tidal iframe.'
 );

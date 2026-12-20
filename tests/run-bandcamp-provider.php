@@ -6,7 +6,7 @@
  */
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'HS_FEATURED_AUDIO_VERSION', '0.1.5' );
+define( 'HS_FEATURED_AUDIO_VERSION', '0.2.0' );
 define( 'MB_IN_BYTES', 1024 * 1024 );
 
 class WP_Error {

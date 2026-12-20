@@ -6,7 +6,7 @@
  */
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'HS_FEATURED_AUDIO_VERSION', '0.1.5' );
+define( 'HS_FEATURED_AUDIO_VERSION', '0.2.0' );
 
 class WP_Error {
 	private $code;
@@ -118,7 +118,7 @@ assert_same(
 	'The track should produce the Deezer widget URL.'
 );
 assert_same(
-	'<iframe title="Deezer player" src="https://widget.deezer.com/widget/dark/track/3571246431" width="100%" height="300" frameBorder="0" allowtransparency="true" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>',
+	'<iframe title="Deezer player" src="https://widget.deezer.com/widget/dark/track/3571246431" width="100%" height="128" frameBorder="0" allowtransparency="true" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>',
 	$provider->build_iframe( $direct_result ),
 	'The track should render as a Deezer widget iframe.'
 );
